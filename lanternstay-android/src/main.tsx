@@ -3,6 +3,7 @@ import "@fontsource-variable/instrument-sans";
 import "@web/app/globals.css";
 import "./app.css";
 import "./api";
+import { goBack } from "./back";
 import { App as Native } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { useEffect, useState, type ReactNode } from "react";
@@ -54,7 +55,7 @@ function App() {
       let body: ReactNode;
       try { body = await render(); }
       catch (e) {
-        if (e instanceof Redirect) return router.replace(e.href);
+        if (e instanceof Redirect) return stale ? undefined : router.replace(e.href);
         if (e instanceof NotFoundSignal) body = <NotFound />;
         else { console.error(e); body = <ErrorState error={e as Error} reset={router.refresh} />; }
       }
@@ -76,8 +77,7 @@ function App() {
 async function start() {
   await openDb();
   if (seed()) await saveDb();
-  // Android's back button goes to the previous screen, and leaves the app from the first one.
-  if (Capacitor.isNativePlatform()) Native.addListener("backButton", ({ canGoBack }) => (canGoBack ? history.back() : Native.exitApp()));
+  if (Capacitor.isNativePlatform()) Native.addListener("backButton", ({ canGoBack }) => goBack(canGoBack, () => Native.exitApp()));
   createRoot(document.getElementById("root")!).render(<App />);
 }
 start().catch((e) => { console.error(e); document.getElementById("root")!.textContent = "Lanternstay couldn't start. Please reopen the app."; });

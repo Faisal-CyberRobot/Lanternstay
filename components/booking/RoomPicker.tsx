@@ -22,7 +22,14 @@ type Props = {
 
 export function RoomPicker({ hotel, stay, rooms, initial }: Props) {
   const router = useRouter();
-  const [choice, setChoice] = useState(initial);
+  const need = (r: RoomView) => Math.ceil(stay.guests / r.capacity);
+  // A saved choice may no longer fit: the party can have grown, or rooms can have sold.
+  const [choice, setChoice] = useState(() => {
+    const saved = rooms.find((r) => r.id === initial?.roomTypeId);
+    if (!initial || !saved) return null;
+    const min = need(saved), max = Math.min(saved.free, 4);
+    return min > max ? null : { ...initial, quantity: Math.min(max, Math.max(min, initial.quantity)) };
+  });
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
   const nights = nightsBetween(stay.checkIn, stay.checkOut);
@@ -31,7 +38,6 @@ export function RoomPicker({ hotel, stay, rooms, initial }: Props) {
   const room = rooms.find((r) => r.id === choice?.roomTypeId);
   const rate = room?.rates.find((r) => r.id === choice?.ratePlanId);
   const total = room && rate ? price(room, rate.priceDeltaCents, choice!.quantity) : null;
-  const need = (r: RoomView) => Math.ceil(stay.guests / r.capacity);
 
   async function next() {
     if (!choice || !total) { setProblem("Select a room rate to continue."); return; }

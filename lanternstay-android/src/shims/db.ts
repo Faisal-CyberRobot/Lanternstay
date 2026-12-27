@@ -36,6 +36,11 @@ export async function openDb() {
   const saved = await store<Uint8Array | undefined>("readonly", (s) => s.get("db"));
   sqlite = new SQL.Database(saved);
   sqlite.run("PRAGMA foreign_keys = ON");
-  if (!saved) for (const file of Object.keys(migrations).sort()) for (const statement of migrations[file].split("--> statement-breakpoint")) sqlite.run(statement);
+  // Apply only the schema changes this phone doesn't have yet, so an app update keeps its bookings.
+  // Version 1.0 saved no number; it had the first two changes.
+  const files = Object.keys(migrations).sort();
+  const done = saved ? Number(sqlite.exec("PRAGMA user_version")[0].values[0][0]) || 2 : 0;
+  for (const file of files.slice(done)) for (const statement of migrations[file].split("--> statement-breakpoint")) sqlite.run(statement);
+  sqlite.run(`PRAGMA user_version = ${files.length}`);
   db = drizzle(sqlite, { schema });
 }

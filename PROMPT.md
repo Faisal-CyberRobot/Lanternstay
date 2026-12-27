@@ -437,6 +437,22 @@ Written by Claude Sonnet in Claude Code at the owner's request:
 
 **Result:** 805 malformed requests; three crashes found, fixed and covered by a test.
 
+### 10.3 Report diagram (2026-12-27, Claude Sonnet)
+
+> can you make 3. Architecture into a proper diagram using mermaid?
+
+**Result:** section 3 of the report is a Mermaid diagram; its count of API route files was corrected from 15 to 13.
+
+### 10.4 Android app and second audit (2026-12-27, Claude Sonnet)
+
+> can you create an apk?
+
+> they just asked for an apk, we can do the latter i guess
+
+> but like, can you do one more audit and bug finding/ fixing session
+
+**Result:** an offline Android app in `lanternstay-android/`, then an audit that fixed two website faults and four Android ones (back button with a popup open, status and navigation bars covering content, saved data on app updates, a late redirect).
+
 ## Issues and resolutions
 
 | # | Phase | Issue | Resolution |

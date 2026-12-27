@@ -9,6 +9,8 @@ import { formatDate } from "@/lib/dates";
 import { usd } from "@/lib/money";
 import { stayProblems } from "@/lib/schemas";
 import { fromPrice, hotelBySlug, hotelImages, roomOffers, roomsNeeded } from "@/server/services/catalog";
+import { getDraft } from "@/server/services/drafts";
+import { draftToken } from "@/server/session";
 import { one, stayFrom, type Query } from "@/server/stay";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Query> };
@@ -22,14 +24,16 @@ export default async function HotelPage({ params, searchParams }: Props) {
   const query = await searchParams;
   const stay = stayFrom(query, hotel.city.timezone);
   const invalid = Object.keys(stayProblems(stay.checkIn, stay.checkOut, hotel.city.timezone)).length > 0;
-  const rooms = invalid ? [] : roomOffers(hotel, stay.checkIn, stay.checkOut);
+  // Rooms the visitor is holding but hasn't paid for still count as free to them.
+  const own = getDraft(await draftToken())?.bookingId;
+  const rooms = invalid ? [] : roomOffers(hotel, stay.checkIn, stay.checkOut, 1, own);
   const bookable = rooms.flatMap((t) => { const n = roomsNeeded(t, stay.guests); return n ? t.offers.map((o) => ({ ...o, n })) : []; });
   const cheapest = bookable.sort((a, b) => a.quote.nightlyAfterDiscountCents * a.n - b.quote.nightlyAfterDiscountCents * b.n)[0];
   const q = new URLSearchParams({ checkIn: stay.checkIn, checkOut: stay.checkOut, guests: String(stay.guests) });
   const roomsHref = `/hotels/${hotel.slug}/rooms?${q}`;
   const price = cheapest?.quote.nightlyAfterDiscountCents ?? fromPrice(hotel);
   const rooms2 = cheapest && cheapest.n > 1 ? cheapest.n : 0;
-  const total = cheapest ? roomOffers(hotel, stay.checkIn, stay.checkOut, cheapest.n).flatMap((t) => t.offers).find((o) => o.rate.id === cheapest.rate.id)!.quote.totalCents : 0;
+  const total = cheapest ? roomOffers(hotel, stay.checkIn, stay.checkOut, cheapest.n, own).flatMap((t) => t.offers).find((o) => o.rate.id === cheapest.rate.id)!.quote.totalCents : 0;
 
   return (
     <>

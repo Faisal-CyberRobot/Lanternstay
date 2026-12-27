@@ -49,6 +49,8 @@ flowchart TB
     lib -. shared rules .-> services
 ```
 
+The same diagram as a picture: [architecture.png](architecture.png).
+
 - Booking rules live in services. Prices, tax, availability and capacity are calculated on the server.
 - Search and filter choices live in the URL, so refresh and Back keep them.
 - The unfinished booking lives in the database for 24 hours, found by an HTTP-only cookie.
@@ -113,7 +115,7 @@ Cursor did none of the work (one attempted review hit its usage limit). Prompts 
 
 ## 8. Testing results
 
-Lint, type check and build pass; 22 of 22 unit and service tests pass; 37 browser tests pass with 1 skipped by design. The code review found six faults that the earlier tests had missed; all are fixed and covered. A later check with malformed input found three more crashes (junk dates, sort and notice values in the address), also fixed. The review and checks were done by the same AI that wrote the code. Details: `docs/03-TEST-RESULTS.md`.
+Lint, type check and build pass; 22 of 22 unit and service tests pass; 41 browser tests pass with 1 skipped by design. The code review found six faults that the earlier tests had missed; all are fixed and covered. A later check with malformed input found three more crashes (junk dates, sort and notice values in the address), also fixed. A second audit, after the Android app was added, found two website faults (a saved room choice failing when the party grew, and the visitor's own held room shown as sold out on the hotel page) and four in the Android app; all are fixed. The Android app is in `lanternstay-android/`, keeps its data on the phone, and has not been verified on a device by the AI. The review and checks were done by the same AI that wrote the code. Details: `docs/03-TEST-RESULTS.md`.
 
 ## 9. Demonstration
 
