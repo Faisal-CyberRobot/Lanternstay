@@ -1,0 +1,1 @@
+ALTER TABLE `booking_drafts` ADD `guest_user_id` integer;

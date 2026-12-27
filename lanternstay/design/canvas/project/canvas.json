@@ -1,0 +1,252 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-27T06:00:00Z"
+ },
+ "title": "Lanternstay page mockups",
+ "launch": {
+  "view": "canvas",
+  "page": "desktop"
+ },
+ "pages": [
+  {
+   "id": "desktop",
+   "name": "Desktop"
+  },
+  {
+   "id": "mobile",
+   "name": "Phone"
+  },
+  {
+   "id": "states",
+   "name": "Dialogs and states"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 2349,
+   "title": "1. Home",
+   "page": "desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "2-Search-results.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 2017,
+   "title": "2. Search results",
+   "page": "desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "3-Hotel-details.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 1865,
+   "title": "3. Hotel details",
+   "page": "desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "4-Room-selection.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 1591,
+   "title": "4. Room selection",
+   "page": "desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "5-Guest-information.dc.html": {
+   "x": 5440,
+   "y": 0,
+   "w": 1280,
+   "h": 1311,
+   "title": "5. Guest information",
+   "page": "desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "6-Booking-review.dc.html": {
+   "x": 0,
+   "y": 2469,
+   "w": 1280,
+   "h": 1297,
+   "title": "6. Booking review",
+   "page": "desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "7-Payment.dc.html": {
+   "x": 1360,
+   "y": 2469,
+   "w": 1280,
+   "h": 1277,
+   "title": "7. Payment",
+   "page": "desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "8-Confirmation.dc.html": {
+   "x": 2720,
+   "y": 2469,
+   "w": 1280,
+   "h": 1125,
+   "title": "8. Confirmation",
+   "page": "desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "9-My-bookings.dc.html": {
+   "x": 4080,
+   "y": 2469,
+   "w": 1280,
+   "h": 987,
+   "title": "9. My bookings",
+   "page": "desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "10-Profile.dc.html": {
+   "x": 5440,
+   "y": 2469,
+   "w": 1280,
+   "h": 1268,
+   "title": "10. Profile",
+   "page": "desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "m-1-Home.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 2384,
+   "title": "1. Home, phone",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "m-2-Search-results.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 4212,
+   "title": "2. Search results, phone",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "m-3-Hotel-details.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 2236,
+   "title": "3. Hotel details, phone",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "m-4-Room-selection.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 2952,
+   "title": "4. Room selection, phone",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "m-5-Guest-information.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 1743,
+   "title": "5. Guest information, phone",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "m-6-Booking-review.dc.html": {
+   "x": 0,
+   "y": 4332,
+   "w": 390,
+   "h": 1832,
+   "title": "6. Booking review, phone",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "m-7-Payment.dc.html": {
+   "x": 470,
+   "y": 4332,
+   "w": 390,
+   "h": 1780,
+   "title": "7. Payment, phone",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "m-8-Confirmation.dc.html": {
+   "x": 940,
+   "y": 4332,
+   "w": 390,
+   "h": 1892,
+   "title": "8. Confirmation, phone",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "m-9-My-bookings.dc.html": {
+   "x": 1410,
+   "y": 4332,
+   "w": 390,
+   "h": 1470,
+   "title": "9. My bookings, phone",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "m-10-Profile.dc.html": {
+   "x": 1880,
+   "y": 4332,
+   "w": 390,
+   "h": 1925,
+   "title": "10. Profile, phone",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "States.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1530,
+   "title": "Dialogs and states",
+   "page": "states",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "2-Search-results.dc.html",
+  "3-Hotel-details.dc.html",
+  "4-Room-selection.dc.html",
+  "5-Guest-information.dc.html",
+  "6-Booking-review.dc.html",
+  "7-Payment.dc.html",
+  "8-Confirmation.dc.html",
+  "9-My-bookings.dc.html",
+  "10-Profile.dc.html",
+  "m-1-Home.dc.html",
+  "m-2-Search-results.dc.html",
+  "m-3-Hotel-details.dc.html",
+  "m-4-Room-selection.dc.html",
+  "m-5-Guest-information.dc.html",
+  "m-6-Booking-review.dc.html",
+  "m-7-Payment.dc.html",
+  "m-8-Confirmation.dc.html",
+  "m-9-My-bookings.dc.html",
+  "m-10-Profile.dc.html",
+  "States.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
