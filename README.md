@@ -30,6 +30,10 @@ Open <http://localhost:3000>. For development with live reload, use `npm run dev
 
 `npm start` marks cookies as secure. Chrome and Firefox accept that on `localhost`. If sign-in doesn't stick (Safari, or a plain-http address on your network), copy `.env.example` to `.env.local`.
 
+## Android app
+
+An offline Android version is in [lanternstay-android](lanternstay-android/README.md), with a ready-built APK.
+
 ## Demo account and test cards
 
 | | |
